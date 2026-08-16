@@ -5,7 +5,7 @@ import { Squiggle } from "@/components/Squiggle";
 import { getAllMessesments } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Messesments — honest bottle reviews for beginners",
+  title: "Messesments: honest bottle reviews for beginners",
   description:
     "Every bottle we've reviewed, stamped and scored out of 100. Unsponsored, unpretentious, and translated into plain English.",
 };
@@ -24,7 +24,7 @@ export default function MessesmentsPage() {
           ourselves, so the scores are honest and occasionally brutal.
         </p>
         <p className="marker mt-3 text-amber-deep">
-          € under 30 &nbsp;·&nbsp; €€ 30–60 &nbsp;·&nbsp; €€€ the good-decision zone
+          € under 30 &nbsp;·&nbsp; €€ 30 to 60 &nbsp;·&nbsp; €€€ the good-decision zone
         </p>
       </section>
 
@@ -42,7 +42,7 @@ export default function MessesmentsPage() {
 
       <CtaBlock
         heading="Want the next one before everyone else?"
-        subline="Subscribers get every new Messesment on Thursday — a week before it lands here. Plus Issue #0, instantly."
+        subline="Subscribers get every new Messesment on Thursday, a week before it lands here. Plus Issue #0, instantly."
         showStack={false}
       />
     </>

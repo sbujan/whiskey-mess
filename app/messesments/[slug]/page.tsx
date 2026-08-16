@@ -92,7 +92,7 @@ export default async function MessesmentDetailPage({
 
       <CtaBlock
         heading="Liked this one? There's a new bottle every week."
-        subline="Subscribers get each Messesment on Thursday, a week early — plus Issue #0: three starter bottles under €40, instantly."
+        subline="Subscribers get each Messesment on Thursday, a week early, plus Issue #0: three starter bottles under €40, instantly."
         showStack={false}
       />
     </>

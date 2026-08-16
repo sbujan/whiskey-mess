@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Alfa_Slab_One, Permanent_Marker, Nunito_Sans } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { UtmTracker } from "@/components/UtmTracker";
@@ -36,12 +37,12 @@ const nunitoSans = Nunito_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: `${SITE_NAME} · ${SITE_TAGLINE}`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME} · ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -69,8 +70,17 @@ function Wordmark() {
 function Nav() {
   return (
     <header className="border-b-[3px] border-ink bg-cream">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Wordmark />
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-2">
+        <Link href="/" className="flex items-center no-underline">
+          <Image
+            src="/img/brand/logo.png"
+            alt="Whiskey Mess home"
+            width={72}
+            height={72}
+            priority
+            className="h-14 w-auto sm:h-16"
+          />
+        </Link>
         <div className="flex items-center gap-4 sm:gap-7">
           <Link
             href="/messesments"
@@ -148,7 +158,7 @@ function Footer() {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html
@@ -166,13 +176,19 @@ export default function RootLayout({
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        {plausibleDomain && (
-          <Script
-            defer
-            data-domain={plausibleDomain}
-            src="https://plausible.io/js/script.js"
-            strategy="afterInteractive"
-          />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
         )}
       </body>
     </html>

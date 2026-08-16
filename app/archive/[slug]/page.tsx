@@ -59,7 +59,7 @@ export default async function IssuePage({
 
       <CtaBlock
         heading="You just read this a week late."
-        subline="Subscribers got it Thursday morning. Fix that — and get Issue #0: The Whiskey Starter Kit in your inbox instantly."
+        subline="Subscribers got it Thursday morning. Fix that and get Issue #0: The Whiskey Starter Kit in your inbox instantly."
         showStack={false}
       />
     </>

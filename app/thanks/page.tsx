@@ -23,7 +23,7 @@ export default function ThanksPage() {
         <div className="text-center">
           <Droplets className="mx-auto h-8 w-auto" />
           <h1 className="display mt-4 text-4xl sm:text-5xl">
-            Issue #0 is waiting — one click away.
+            Issue #0 is waiting, one click away.
           </h1>
           <p className="mt-5 text-lg font-semibold">
             We just sent you a confirmation email. Click the button inside it
@@ -34,7 +34,7 @@ export default function ThanksPage() {
 
         <ol className="mx-auto mt-10 max-w-md space-y-4 pl-0">
           {[
-            ["1", "Open your inbox (check spam — it happens to the best of us)"],
+            ["1", "Open your inbox (check spam, it happens to the best of us)"],
             ["2", "Click “Confirm my subscription”"],
             ["3", "Pour yourself Issue #0. That's it."],
           ].map(([step, text], i) => (
@@ -52,7 +52,7 @@ export default function ThanksPage() {
         <div className="mt-16 text-center">
           <Image
             src="/img/brand/pour-one-for-a-friend.png"
-            alt="Pour one for a friend — two whiskey glasses clinking"
+            alt="Pour one for a friend: two whiskey glasses clinking"
             width={640}
             height={213}
             className="mx-auto h-auto w-full max-w-md mix-blend-multiply"

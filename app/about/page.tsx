@@ -5,7 +5,7 @@ import { SplashDivider } from "@/components/SplashDivider";
 import { Squiggle } from "@/components/Squiggle";
 
 export const metadata: Metadata = {
-  title: "About — the story",
+  title: "About: the story",
   description:
     "Why a beginner started a whiskey newsletter: the story behind Whiskey Mess, what it promises, and what it will never be.",
 };
@@ -19,7 +19,7 @@ const PROMISES = [
 const NEVERS = [
   "A sponsored shill. If money ever changes hands, it'll say so in big letters.",
   "Snob content. Nobody here will ever taste 'forgotten library.'",
-  "A gate-kept club. The only requirement is curiosity (and being 18+).",
+  "A gate-kept club. The only requirement is curiosity.",
 ];
 
 export default function AboutPage() {
@@ -45,16 +45,16 @@ export default function AboutPage() {
             <p>
               That night he went home, tried to look up what &ldquo;cask
               strength&rdquo; meant, and fell into a swamp of jargon,
-              gatekeeping, and 40-minute videos. The information existed — it
+              gatekeeping, and 40-minute videos. The information existed. It
               was just wearing tweed.
             </p>
             <p>
               So Whiskey Mess is the newsletter he wishes someone had sent him:
               one 5-minute email a week that explains whiskey like a friend
               who&rsquo;s two bottles ahead of you, not a sommelier grading
-              your palate. Along the way his partner in crime Anel joined, and
-              the two resident hedonists have been messily working through
-              shelves ever since.
+              your palate. Along the way his partner in crime Marko, aka Mes,
+              joined, and the two resident hedonists have been messily working
+              through shelves ever since.
             </p>
             <p>
               The name is the mission. Whiskey is allowed to be fun, spilled,
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <div className="ink-card wobble mx-auto max-w-md rotate-1 p-3">
               <Image
                 src="/img/brand/banner.png"
-                alt="Whiskey Mess — cartoon glass of whiskey mid-slosh"
+                alt="Whiskey Mess: cartoon glass of whiskey mid-slosh"
                 width={640}
                 height={274}
                 className="h-auto w-full mix-blend-multiply"
@@ -109,7 +109,7 @@ export default function AboutPage() {
 
       <CtaBlock
         heading="Come make a mess with us."
-        subline="One free 5-minute email every Thursday — and Issue #0: The Whiskey Starter Kit in your inbox in 60 seconds."
+        subline="One free 5-minute email every Thursday, and Issue #0: The Whiskey Starter Kit in your inbox in 60 seconds."
       />
     </>
   );

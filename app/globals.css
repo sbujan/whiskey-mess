@@ -25,6 +25,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Painted on html as well as body so overscroll bounce stays cream,
+       not a white void under the footer. */
+    background-color: var(--color-cream);
   }
 
   body {

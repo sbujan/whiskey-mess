@@ -17,4 +17,4 @@ export const SOCIAL_LINKS: { label: string; href: string }[] = [
 ];
 
 export const RESPONSIBLE_LINE =
-  "Whiskey Mess is an editorial newsletter for adults 18+. Enjoy whiskey the way you'd enjoy anything good: slowly, and not too much.";
+  "Whiskey Mess is an editorial newsletter. Enjoy whiskey the way you'd enjoy anything good: slowly, and not too much.";

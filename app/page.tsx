@@ -41,7 +41,7 @@ const NEWSLETTER_SECTIONS = [
 const FAQ = [
   {
     q: "I know nothing about whiskey.",
-    a: "Perfect — that's exactly who this is for. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears.",
+    a: "Perfect. That's exactly who this is for. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears.",
   },
   {
     q: "Is this sponsored?",
@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <Image
             src="/img/brand/logo.png"
-            alt="Whiskey Mess — a sloshing glass of whiskey"
+            alt="Whiskey Mess: a sloshing glass of whiskey"
             width={190}
             height={190}
             priority
@@ -81,9 +81,9 @@ export default function HomePage() {
             One free 5-minute email every Thursday: what to buy, what to skip,
             and what all the words on the label actually mean. Subscribe and get{" "}
             <strong className="font-extrabold">
-              Issue #0 — The Whiskey Starter Kit
-            </strong>{" "}
-            — in your inbox in 60 seconds.
+              Issue #0, The Whiskey Starter Kit
+            </strong>
+            , in your inbox in 60 seconds.
           </p>
           <div className="mt-8 flex w-full justify-center">
             <EmailCaptureForm id="signup" />
@@ -111,17 +111,17 @@ export default function HomePage() {
             <StickerQuote
               index={0}
               quote="This spot is reserved for your comment. Say something nice."
-              attribution="— you, soon (probably)"
+              attribution="you, soon (probably)"
             />
             <StickerQuote
               index={1}
               quote="Best five minutes of my Thursday."
-              attribution="— nobody yet. Be the first."
+              attribution="nobody yet. Be the first."
             />
             <StickerQuote
               index={2}
               quote="We read every comment. The good ones end up right here."
-              attribution="— management (both of us)"
+              attribution="management (both of us)"
             />
           </div>
         </div>
@@ -178,7 +178,7 @@ export default function HomePage() {
               Issue #0: The Whiskey Starter Kit
             </h2>
             <p className="mt-3 font-semibold">
-              Your first email. It never appears on this site — it goes to
+              Your first email. It never appears on this site. It goes to
               subscribers, and that&rsquo;s it.
             </p>
             <ul className="mt-5 space-y-3 pl-0">
@@ -238,10 +238,10 @@ export default function HomePage() {
           <p className="mt-5 text-lg font-semibold">
             Whiskey Mess exists because Sandro once stood at a tasting, nodded
             at the phrase &ldquo;wet forest floor,&rdquo; and understood
-            absolutely nothing. Two friends and a lot of bottles later, this is
-            the newsletter we wish someone had sent us: plain English, honest
-            scores, zero tweed. We&rsquo;re maybe two bottles ahead of you.
-            That&rsquo;s the whole qualification.
+            absolutely nothing. A lot of bottles later, he and Marko (Mes) are
+            making the newsletter they wish someone had sent them: plain
+            English, honest scores, zero tweed. We&rsquo;re maybe two bottles
+            ahead of you. That&rsquo;s the whole qualification.
           </p>
           <p className="mt-5 font-bold">
             <Link
@@ -271,7 +271,7 @@ export default function HomePage() {
                     +
                   </span>
                   <span className="marker mr-2 hidden text-amber-deep group-open:inline">
-                    –
+                    -
                   </span>
                   &ldquo;{item.q}&rdquo;
                 </summary>

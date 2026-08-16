@@ -36,9 +36,9 @@ const SECTIONS: { heading: string; body: React.ReactNode }[] = [
       <>
         <strong>beehiiv</strong> (our newsletter platform) stores the subscriber
         list and sends the emails. <strong>Vercel</strong> hosts this website.
-        We use <strong>Plausible</strong> for analytics — it&rsquo;s cookieless
-        and collects no personal data, which is why this site has no cookie
-        banner: there&rsquo;s nothing to consent to.
+        We use <strong>Google Analytics 4</strong> to understand which pages
+        and videos bring people here; it uses cookies to tell visitors apart,
+        and the data sits in Google&rsquo;s tools under our account.
       </>
     ),
   },
@@ -46,7 +46,7 @@ const SECTIONS: { heading: string; body: React.ReactNode }[] = [
     heading: "Your rights (GDPR)",
     body: (
       <>
-        You can unsubscribe with one click — the link is at the bottom of every
+        You can unsubscribe with one click. The link is at the bottom of every
         email, no guilt trip attached. You can also ask us to show you,
         correct, or permanently delete everything we have about you (which is,
         again, an email address). Write to{" "}
@@ -74,7 +74,7 @@ const SECTIONS: { heading: string; body: React.ReactNode }[] = [
     body: (
       <>
         If this policy ever changes in a way that matters, we&rsquo;ll say so
-        in the newsletter itself — not bury it in a footer.
+        in the newsletter itself, not bury it in a footer.
       </>
     ),
   },

@@ -2,7 +2,7 @@ import { EmailCaptureForm } from "./EmailCaptureForm";
 import { SplashBlob } from "./SplashDivider";
 
 const OFFER_STACK = [
-  "Issue #0: The Whiskey Starter Kit — in your inbox instantly",
+  "Issue #0: The Whiskey Starter Kit, in your inbox instantly",
   "One 5-minute email every Thursday. That's the whole time commitment.",
   "What to buy at every budget, stamped and scored (the Messesment)",
   "Label-decoding and basics, minus the ego",
@@ -34,7 +34,7 @@ function InkCheck() {
  */
 export function CtaBlock({
   heading = "One email. Every Thursday. Zero tweed.",
-  subline = "Subscribe and Issue #0 — The Whiskey Starter Kit — is in your inbox in 60 seconds.",
+  subline = "Subscribe and Issue #0, The Whiskey Starter Kit, is in your inbox in 60 seconds.",
   showStack = true,
   formId,
 }: {

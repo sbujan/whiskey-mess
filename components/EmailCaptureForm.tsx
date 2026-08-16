@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 declare global {
   interface Window {
-    plausible?: (event: string, options?: { props?: Record<string, string> }) => void;
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -76,11 +76,11 @@ export function EmailCaptureForm({
 
       if (data.status === "already") {
         setStatus("already");
-        setMessage("You're in already — go check Thursday's issue.");
+        setMessage("You're in already. Go check Thursday's issue.");
         return;
       }
 
-      window.plausible?.("Signup");
+      window.gtag?.("event", "signup", { method: "email_form" });
       setSplashing(true);
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -124,7 +124,7 @@ export function EmailCaptureForm({
 
       {microcopy && (
         <p className="mt-2.5 text-sm font-semibold opacity-70">
-          Free. Weekly. Unsubscribe whenever. 18+.
+          Free. Weekly. Unsubscribe whenever.
         </p>
       )}
 

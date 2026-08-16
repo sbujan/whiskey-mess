@@ -51,6 +51,7 @@ navigation, and are forwarded to beehiiv.
   Messesment's `bottleImage` frontmatter).
 - `NEXT_PUBLIC_SITE_URL` defaults to https://whiskey-mess.com — set it only to
   override (e.g. a preview deployment).
-- Later, when ready: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (analytics — just the
-  domain name, no API key) and `NEXT_PUBLIC_SPARKLOOP_ID` (referral widget on
-  /thanks and /issue-0). Both are off until set; the code needs no changes.
+- Later, when ready: `NEXT_PUBLIC_GA_ID` (Google Analytics 4 measurement id;
+  the form fires a `signup` event) and `NEXT_PUBLIC_SPARKLOOP_ID` (referral
+  widget on /thanks and /issue-0). Both are off until set; the code needs no
+  changes.

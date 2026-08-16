@@ -5,7 +5,7 @@ import { Droplets } from "@/components/SplashDivider";
 import { getAllIssues } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Archive — past issues",
+  title: "Archive: past issues",
   description:
     "Past issues of the Whiskey Mess newsletter, published a week after subscribers get them. Read before you commit.",
 };
@@ -19,7 +19,7 @@ export default function ArchivePage() {
         <h1 className="display text-4xl sm:text-5xl">The Archive</h1>
         <p className="mx-auto mt-5 max-w-xl text-lg font-semibold">
           Every issue lands here about a week after subscribers get it. Skeptics
-          welcome — this is the proof shelf. No email required.
+          welcome: this is the proof shelf. No email required.
         </p>
       </section>
 
@@ -32,7 +32,7 @@ export default function ArchivePage() {
                 The shelf is still empty.
               </h2>
               <p className="mt-4 font-semibold">
-                Whiskey Mess is brand new — the first issue goes out to
+                Whiskey Mess is brand new. The first issue goes out to
                 subscribers on Thursday, and shows up here a week later.
                 Subscribers always drink first.
               </p>
@@ -69,7 +69,7 @@ export default function ArchivePage() {
 
       <CtaBlock
         heading="Why read a week late?"
-        subline="Subscribers get every issue Thursday morning — plus Issue #0: The Whiskey Starter Kit, instantly. The archive is just the leftovers."
+        subline="Subscribers get every issue Thursday morning, plus Issue #0: The Whiskey Starter Kit, instantly. The archive is just the leftovers."
         showStack={false}
       />
     </>
