@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * Whiskey Mess design tokens — see docs/whiskey-mess-site-spec.md §4.
+ * Cartoon rules: 3px ink borders, hard offset shadows (never blurred),
+ * wobbly hand-drawn radii, slight rotations. Wobbly frame, clean content.
+ */
+@theme inline {
+  --color-cream: #faf4e8;
+  --color-ink: #1c1917;
+  --color-mess: #c2470f;
+  --color-amber: #e8940c;
+  --color-amber-deep: #a85e00;
+  --color-paper: #fffdf7;
+
+  --font-display: var(--font-alfa-slab);
+  --font-marker: var(--font-permanent-marker);
+  --font-body: var(--font-nunito-sans);
+
+  --shadow-sticker: 5px 5px 0 var(--color-ink);
+  --shadow-sticker-sm: 3px 3px 0 var(--color-ink);
+  --shadow-sticker-lg: 8px 8px 0 var(--color-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  /* Visible keyboard focus: ink outline, offset (spec §4.6) */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Hand-drawn wobble: mismatched corner radii read as an inked frame */
+  .wobble {
+    border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  }
+  .wobble-2 {
+    border-radius: 25px 255px 25px 225px / 225px 25px 255px 25px;
+  }
+  .wobble-sm {
+    border-radius: 60px 14px 55px 14px / 14px 55px 14px 60px;
+  }
+  .wobble-sm-2 {
+    border-radius: 14px 60px 14px 55px / 55px 14px 60px 14px;
+  }
+
+  .ink-card {
+    background-color: var(--color-paper);
+    border: 3px solid var(--color-ink);
+    box-shadow: var(--shadow-sticker);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  .marker {
+    font-family: var(--font-marker);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border: 3px solid var(--color-ink);
+    box-shadow: var(--shadow-sticker);
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    text-align: center;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+  /* Press-down: shadow shrinks, button moves toward it (spec §4.4) */
+  .btn:hover {
+    transform: translate(2px, 2px) rotate(-1deg);
+    box-shadow: var(--shadow-sticker-sm);
+  }
+  .btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .btn-mess {
+    background-color: var(--color-mess);
+    color: #ffffff;
+  }
+  .btn-paper {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .input-ink {
+    width: 100%;
+    background-color: var(--color-paper);
+    border: 3px solid var(--color-ink);
+    padding: 0.8rem 1.1rem;
+    font: inherit;
+    color: var(--color-ink);
+  }
+  .input-ink::placeholder {
+    color: rgb(28 25 23 / 0.45);
+  }
+
+  /* Card lift on hover — straightens out of its resting rotation */
+  .card-hover {
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .card-hover:hover {
+    transform: translate(-2px, -2px) rotate(0deg) !important;
+    box-shadow: var(--shadow-sticker-lg);
+  }
+}
+
+/* Success splash (signup) */
+@keyframes splash-pop {
+  0% {
+    transform: scale(0.2) rotate(-20deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7) rotate(8deg);
+    opacity: 0;
+  }
+}
+.animate-splash {
+  animation: splash-pop 750ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .card-hover {
+    transition: none;
+  }
+  .btn:hover {
+    transform: none;
+    box-shadow: var(--shadow-sticker);
+  }
+  .animate-splash {
+    animation: none;
+    opacity: 0;
+  }
+  .sticky-cta {
+    transition: none !important;
+  }
+}
