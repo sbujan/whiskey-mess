@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION =
   "A free weekly whiskey newsletter for curious beginners. One 5-minute email every Thursday: what to buy, what to skip, and what all the words on the label actually mean.";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://whiskey-mess.com";
 
 // TODO: swap for a dedicated brand address before launch.
 export const CONTACT_EMAIL = "sandrovmail@gmail.com";

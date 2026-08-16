@@ -49,7 +49,8 @@ navigation, and are forwarded to beehiiv.
   comments as they come in — never fake them.
 - Real bottle photos in `public/img/bottles/` (referenced from each
   Messesment's `bottleImage` frontmatter).
-- `NEXT_PUBLIC_SITE_URL` set to the production domain.
+- `NEXT_PUBLIC_SITE_URL` defaults to https://whiskey-mess.com — set it only to
+  override (e.g. a preview deployment).
 - Later, when ready: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (analytics — just the
   domain name, no API key) and `NEXT_PUBLIC_SPARKLOOP_ID` (referral widget on
   /thanks and /issue-0). Both are off until set; the code needs no changes.
