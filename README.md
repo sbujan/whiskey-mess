@@ -50,5 +50,6 @@ navigation, and are forwarded to beehiiv.
 - Real bottle photos in `public/img/bottles/` (referenced from each
   Messesment's `bottleImage` frontmatter).
 - `NEXT_PUBLIC_SITE_URL` set to the production domain.
-- Optional: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (analytics) and
-  `NEXT_PUBLIC_SPARKLOOP_ID` (referral widget on /thanks and /issue-0).
+- Later, when ready: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (analytics — just the
+  domain name, no API key) and `NEXT_PUBLIC_SPARKLOOP_ID` (referral widget on
+  /thanks and /issue-0). Both are off until set; the code needs no changes.
