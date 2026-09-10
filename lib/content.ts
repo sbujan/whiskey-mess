@@ -4,16 +4,24 @@ import matter from "gray-matter";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
+export type MessesmentFaqItem = { q: string; a: string };
+
 export type MessesmentMeta = {
   title: string;
   slug: string;
   date: string;
+  /** Messesment rating, 1-10 (decimals allowed). */
   score: number;
   verdict: string;
-  priceBand: "€" | "€€" | "€€€";
+  /** Price range: how many of 5 Glencairn glasses are full. */
+  priceGlasses: number;
+  /** Rough street price in euros, shown next to the glasses. */
+  priceEuro?: number;
   bottleImage: string;
   summary?: string;
   beginnerNote?: string;
+  proTip?: string;
+  faq?: MessesmentFaqItem[];
 };
 
 export type IssueMeta = {

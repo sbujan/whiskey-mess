@@ -50,7 +50,7 @@ export function MessesmentStamp({
         </span>
         <span className={`marker leading-none ${sizes.score}`}>
           {score}
-          <span className={`${sizes.outOf}`}>/100</span>
+          <span className={`${sizes.outOf}`}>/10</span>
         </span>
         <span
           className={`marker mt-0.5 max-w-[16rem] text-center uppercase leading-tight ${sizes.verdict}`}

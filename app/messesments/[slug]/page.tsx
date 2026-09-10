@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/MdxComponents";
 import { MessesmentStamp } from "@/components/MessesmentStamp";
+import { GlencairnScale } from "@/components/GlencairnScale";
 import { SplashDivider } from "@/components/SplashDivider";
 import { CtaBlock } from "@/components/CtaBlock";
 import { getAllMessesments, getMessesment } from "@/lib/content";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllMessesments().map(({ slug }) => ({ slug }));
@@ -26,7 +28,7 @@ export async function generateMetadata({
     title: `${messesment.meta.title} review for beginners`,
     description:
       messesment.meta.summary ??
-      `${messesment.meta.title}, reviewed and scored ${messesment.meta.score}/100 by Whiskey Mess.`,
+      `${messesment.meta.title}, reviewed and scored ${messesment.meta.score}/10 by Whiskey Mess.`,
   };
 }
 
@@ -40,8 +42,40 @@ export default async function MessesmentDetailPage({
   if (!messesment) notFound();
   const { meta, content } = messesment;
 
+  // SEO play: Review + FAQ rich-result data for "[bottle] review" searches.
+  const structuredData: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Review",
+      itemReviewed: { "@type": "Product", name: meta.title },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: meta.score,
+        bestRating: 10,
+        worstRating: 0,
+      },
+      author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      datePublished: meta.date,
+    },
+  ];
+  if (meta.faq?.length) {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: meta.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <article className="px-6 py-14">
         <div className="mx-auto max-w-2xl">
           {/* Stamp hero */}
@@ -56,7 +90,7 @@ export default async function MessesmentDetailPage({
             />
             <div>
               <p className="marker text-amber-deep">
-                Messesment · {meta.priceBand} ·{" "}
+                Messesment ·{" "}
                 {new Date(meta.date).toLocaleDateString("en-GB", {
                   day: "numeric",
                   month: "long",
@@ -68,6 +102,14 @@ export default async function MessesmentDetailPage({
               </h1>
               <div className="mt-5">
                 <MessesmentStamp score={meta.score} verdict={meta.verdict} />
+              </div>
+              <div className="mt-5 flex items-center justify-center gap-3 sm:justify-start">
+                <GlencairnScale filled={meta.priceGlasses} />
+                {meta.priceEuro && (
+                  <span className="marker text-amber-deep">
+                    ~€{meta.priceEuro}
+                  </span>
+                )}
               </div>
             </div>
           </header>
@@ -87,6 +129,40 @@ export default async function MessesmentDetailPage({
           <div className="mt-2">
             <MDXRemote source={content} components={mdxComponents} />
           </div>
+
+          {/* Pro tip */}
+          {meta.proTip && (
+            <aside className="ink-card wobble -rotate-1 mt-10 p-6">
+              <p className="marker text-mess">Pro tip</p>
+              <p className="mt-2 font-semibold">{meta.proTip}</p>
+            </aside>
+          )}
+
+          {/* FAQ */}
+          {meta.faq && meta.faq.length > 0 && (
+            <section className="mt-14">
+              <h2 className="display text-2xl sm:text-3xl">Fair questions</h2>
+              <div className="mt-6 space-y-4">
+                {meta.faq.map((item, i) => (
+                  <details
+                    key={item.q}
+                    className={`ink-card ${i % 2 ? "wobble-sm-2 rotate-[0.5deg]" : "wobble-sm -rotate-[0.5deg]"} group p-5`}
+                  >
+                    <summary className="cursor-pointer list-none font-extrabold marker:hidden [&::-webkit-details-marker]:hidden">
+                      <span className="marker mr-2 text-amber-deep group-open:hidden">
+                        +
+                      </span>
+                      <span className="marker mr-2 hidden text-amber-deep group-open:inline">
+                        -
+                      </span>
+                      {item.q}
+                    </summary>
+                    <p className="mt-3 font-semibold">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </article>
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MessesmentStamp } from "./MessesmentStamp";
+import { GlencairnScale } from "./GlencairnScale";
 import type { MessesmentMeta } from "@/lib/content";
 
 const ROTATIONS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
@@ -30,12 +31,11 @@ export function MessesmentCard({
         className="h-44 w-auto object-contain mix-blend-multiply"
       />
       <h3 className="display mt-4 text-2xl">{messesment.title}</h3>
-      <p className="marker mt-1 text-amber-deep" aria-label={`Price band ${messesment.priceBand}`}>
-        {messesment.priceBand}
-        <span className="opacity-30">
-          {"€€€".slice(messesment.priceBand.length)}
-        </span>
-      </p>
+      <GlencairnScale
+        filled={messesment.priceGlasses}
+        size="sm"
+        className="mt-2"
+      />
       <div className="mt-4">
         <MessesmentStamp
           score={messesment.score}

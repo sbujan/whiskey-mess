@@ -34,7 +34,7 @@ const NEWSLETTER_SECTIONS = [
   {
     icon: StampIcon,
     name: "Messesment",
-    line: "Our bottle review, scored out of 100. Mess + assessment. We're very proud of it.",
+    line: "Our bottle review, scored out of 10. Mess + assessment. We're very proud of it.",
   },
 ];
 
@@ -74,8 +74,8 @@ export default function HomePage() {
             className="h-36 w-auto sm:h-44"
           />
           <h1 className="display mt-6 text-4xl sm:text-6xl">
-            Learn whiskey. Skip the{" "}
-            <Squiggle color="var(--color-mess)">snobbery.</Squiggle>
+            A little bit risky, a whole lot of{" "}
+            <Squiggle color="var(--color-mess)">whiskey</Squiggle>
           </h1>
           <p className="mt-6 max-w-2xl text-lg font-semibold sm:text-xl">
             One free 5-minute email every Thursday: what to buy, what to skip,

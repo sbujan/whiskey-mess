@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MessesmentCard } from "@/components/MessesmentCard";
 import { CtaBlock } from "@/components/CtaBlock";
+import { GlencairnScale } from "@/components/GlencairnScale";
 import { Squiggle } from "@/components/Squiggle";
 import { getAllMessesments } from "@/lib/content";
 
@@ -20,12 +21,15 @@ export default function MessesmentsPage() {
           The <Squiggle color="var(--color-mess)">Messesments</Squiggle>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg font-semibold">
-          Every bottle we&rsquo;ve reviewed, scored out of 100. We buy them
+          Every bottle we&rsquo;ve reviewed, scored out of 10. We buy them
           ourselves, so the scores are honest and occasionally brutal.
         </p>
-        <p className="marker mt-3 text-amber-deep">
-          € under 30 &nbsp;·&nbsp; €€ 30 to 60 &nbsp;·&nbsp; €€€ the good-decision zone
-        </p>
+        <div className="mt-4 flex flex-col items-center gap-1.5">
+          <GlencairnScale filled={3} size="sm" />
+          <p className="marker text-amber-deep">
+            price range: the more full glasses, the harder your wallet cries
+          </p>
+        </div>
       </section>
 
       <section className="px-6 py-10">

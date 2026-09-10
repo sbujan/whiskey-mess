@@ -44,7 +44,7 @@ export function CtaBlock({
   formId?: string;
 }) {
   return (
-    <section className="relative overflow-hidden px-6 py-20 sm:py-24">
+    <section className="isolate relative overflow-hidden px-6 py-20 sm:py-24">
       <SplashBlob
         color="amber"
         className="absolute left-1/2 top-1/2 -z-10 h-[130%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-90"

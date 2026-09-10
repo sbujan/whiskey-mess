@@ -1,7 +1,7 @@
 export const SITE_NAME = "Whiskey Mess";
-export const SITE_TAGLINE = "Learn whiskey. Skip the snobbery.";
+export const SITE_TAGLINE = "A little bit risky, a whole lot of whiskey";
 export const SITE_DESCRIPTION =
-  "A free weekly whiskey newsletter for curious beginners. One 5-minute email every Thursday: what to buy, what to skip, and what all the words on the label actually mean.";
+  "A little bit risky, a whole lot of whiskey. Whiskey Mess is a free weekly newsletter for curious beginners: what to buy, what to skip, and what all the words on the label actually mean, in one 5-minute email every Thursday.";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://whiskey-mess.com";
