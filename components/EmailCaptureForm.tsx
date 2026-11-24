@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
   }
 }
 
@@ -80,7 +81,13 @@ export function EmailCaptureForm({
         return;
       }
 
-      window.gtag?.("event", "signup", { method: "email_form" });
+      // Direct gtag when GA4 runs standalone; dataLayer event for GTM
+      // (pick it up with a Custom Event trigger named "signup").
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "signup", { method: "email_form" });
+      } else {
+        window.dataLayer?.push({ event: "signup" });
+      }
       setSplashing(true);
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
