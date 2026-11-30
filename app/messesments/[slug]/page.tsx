@@ -7,6 +7,8 @@ import { MessesmentStamp } from "@/components/MessesmentStamp";
 import { PriceBags } from "@/components/MessesmentIcons";
 import { SplashDivider } from "@/components/SplashDivider";
 import { CtaBlock } from "@/components/CtaBlock";
+import { FaqList, faqJsonLd } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { getAllMessesments, getMessesment } from "@/lib/content";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -60,23 +62,12 @@ export default async function MessesmentDetailPage({
     },
   ];
   if (meta.faq?.length) {
-    structuredData.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: meta.faq.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
+    structuredData.push(faqJsonLd(meta.faq));
   }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
       <article className="px-6 py-14">
         <div className="mx-auto max-w-2xl">
           {/* Stamp hero */}
@@ -145,26 +136,10 @@ export default async function MessesmentDetailPage({
           {/* FAQ */}
           {meta.faq && meta.faq.length > 0 && (
             <section className="mt-14">
-              <h2 className="display text-2xl sm:text-3xl">Fair questions</h2>
-              <div className="mt-6 space-y-4">
-                {meta.faq.map((item, i) => (
-                  <details
-                    key={item.q}
-                    className={`ink-card ${i % 2 ? "wobble-sm-2 rotate-[0.5deg]" : "wobble-sm -rotate-[0.5deg]"} group p-5`}
-                  >
-                    <summary className="cursor-pointer list-none font-extrabold marker:hidden [&::-webkit-details-marker]:hidden">
-                      <span className="marker mr-2 text-amber-deep group-open:hidden">
-                        +
-                      </span>
-                      <span className="marker mr-2 hidden text-amber-deep group-open:inline">
-                        -
-                      </span>
-                      {item.q}
-                    </summary>
-                    <p className="mt-3 font-semibold">{item.a}</p>
-                  </details>
-                ))}
-              </div>
+              <h2 className="display text-2xl sm:text-3xl">
+                {meta.title}: fair questions
+              </h2>
+              <FaqList items={meta.faq} className="mt-6" />
             </section>
           )}
         </div>

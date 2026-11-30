@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { MessesmentCard } from "@/components/MessesmentCard";
 import { CtaBlock } from "@/components/CtaBlock";
+import { FaqList, faqJsonLd, type FaqItem } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { PriceBags, RatingGlasses } from "@/components/MessesmentIcons";
 import { Squiggle } from "@/components/Squiggle";
-import { getAllMessesments } from "@/lib/content";
+import { getAllMessesments, type MessesmentMeta } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Whiskey reviews for beginners: the Messesments",
@@ -12,11 +14,53 @@ export const metadata: Metadata = {
   alternates: { canonical: "/messesments" },
 };
 
+/** Built from the reviews themselves, so the answers stay true as bottles are added. */
+function buildFaq(messesments: MessesmentMeta[]): FaqItem[] {
+  const faq: FaqItem[] = [
+    {
+      q: "How does the Messesment score work?",
+      a: "Every bottle gets a score out of 10, shown as ten Glencairn glasses: the more full glasses, the better we think it is. A decimal score fills part of the next glass. Each score comes with a one-line verdict such as \"Glencairn Worthy\" or \"Top Shelf Gatekeep\".",
+    },
+    {
+      q: "What do the money bags mean?",
+      a: "They show the price range, from one bag (cheap and cheerful) to five (special occasion, or a very understanding bank). Each review page also lists the rough price we paid in euros.",
+    },
+    {
+      q: "Are Whiskey Mess reviews sponsored?",
+      a: "No. We buy every bottle ourselves and score it however we like. If that ever changes, the review will say so clearly.",
+    },
+  ];
+
+  if (messesments.length > 0) {
+    const best = [...messesments].sort((a, b) => b.score - a.score)[0];
+    faq.push({
+      q: "Which whiskey has the highest Messesment score?",
+      a: `So far it's ${best.title}, at ${best.score} out of 10 ("${best.verdict}"). The ranking changes as we review more bottles, so check back.`,
+    });
+
+    const priced = messesments.filter((m) => m.priceEuro);
+    if (priced.length > 0) {
+      const cheapest = [...priced].sort(
+        (a, b) => (a.priceEuro ?? 0) - (b.priceEuro ?? 0)
+      )[0];
+      faq.push({
+        q: "What's the cheapest whiskey you've reviewed?",
+        a: `${cheapest.title}, at around €${cheapest.priceEuro}, scored ${cheapest.score} out of 10. Proof that a good bottle doesn't have to hurt.`,
+      });
+    }
+  }
+
+  return faq;
+}
+
 export default function MessesmentsPage() {
   const messesments = getAllMessesments();
+  const faq = buildFaq(messesments);
 
   return (
     <>
+      <JsonLd data={faqJsonLd(faq)} />
+
       <section className="px-6 pb-8 pt-14 text-center">
         <h1 className="display text-4xl sm:text-5xl">
           The <Squiggle color="var(--color-mess)">Messesments</Squiggle>
@@ -50,6 +94,15 @@ export default function MessesmentsPage() {
               index={i}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="px-6 py-12">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="display text-center text-3xl sm:text-4xl">
+            How we score
+          </h2>
+          <FaqList items={faq} className="mt-8" />
         </div>
       </section>
 

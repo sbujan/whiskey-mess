@@ -75,12 +75,12 @@ function Nav() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-2">
         <Link href="/" className="flex items-center no-underline">
           <Image
-            src="/img/brand/logo.png"
+            src="/img/brand/logo-nav.png"
             alt="Whiskey Mess home"
-            width={72}
+            width={118}
             height={72}
             priority
-            className="h-14 w-auto sm:h-16"
+            className="h-12 w-auto sm:h-16"
           />
         </Link>
         <div className="flex items-center gap-4 sm:gap-7">

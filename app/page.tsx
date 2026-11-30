@@ -6,6 +6,7 @@ import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { StickerQuote } from "@/components/StickerQuote";
 import { MessesmentCard } from "@/components/MessesmentCard";
 import { CtaBlock } from "@/components/CtaBlock";
+import { FaqList, faqJsonLd, type FaqItem } from "@/components/FaqList";
 import { Founders } from "@/components/Founders";
 import { JsonLd } from "@/components/JsonLd";
 import { Squiggle } from "@/components/Squiggle";
@@ -63,31 +64,56 @@ const NEWSLETTER_SECTIONS = [
   },
 ];
 
-// Visible on the page and mirrored word for word in the FAQPage JSON-LD.
-const FAQ = [
+// Phrased the way people ask search engines and AI assistants. Rendered on
+// the page and mirrored word for word in the FAQPage JSON-LD.
+const FAQ: FaqItem[] = [
   {
     q: "What is Whiskey Mess?",
     a: `${SITE_DEFINITION} It is written in plain English, for people who like whiskey more than they like whiskey jargon.`,
-  },
-  {
-    q: "Do I need to know anything about whiskey?",
-    a: "No. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears. If you already know your way around a shelf, you still get the news and the reviews, minus the lecture.",
-  },
-  {
-    q: "What's in each issue?",
-    a: "Five short sections, always in the same order: The Distiller's Cut (our take on the week's biggest story, plus a song of the week), The Top Shelf (the three stories that matter), Behind the Still (a distillery review), What We've Been Drinking (a bottle review with our Messesment score out of 10), and Quick Pours (new releases, industry moves and auction watch).",
   },
   {
     q: "Who writes Whiskey Mess?",
     a: "Sandro Bujan and Marko \"Mes\" Mesiček, two friends who buy their own bottles and score them however they like.",
   },
   {
-    q: "Is it sponsored?",
-    a: "No. We buy our own bottles and score them however we like. If that ever changes, we'll say so in letters this big.",
+    q: "What's in each issue?",
+    a: "Five short sections, always in the same order: The Distiller's Cut (our take on the week's biggest story, plus a song of the week), The Top Shelf (the three stories that matter), Behind the Still (a distillery review), What We've Been Drinking (a bottle review with our Messesment score out of 10), and Quick Pours (new releases, industry moves and auction watch).",
+  },
+  {
+    q: "Do I need to know anything about whiskey?",
+    a: "No. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears. If you already know your way around a shelf, you still get the news and the reviews, minus the lecture.",
   },
   {
     q: "What does it cost, and when does it arrive?",
     a: "Nothing, and every Thursday. Subscribe and Issue #0 lands in your inbox as soon as you confirm your email. An issue takes about five minutes to read.",
+  },
+  {
+    q: "How do I subscribe?",
+    a: "Type your email into any of the signup boxes on this page and hit the button. We'll send you a confirmation email; click the link inside and Issue #0 arrives straight away. That's it.",
+  },
+  {
+    q: "Can I read Whiskey Mess before I subscribe?",
+    a: "Yes. Every issue is published in the archive on this site about a week after subscribers get it, and all our bottle reviews are public on the Messesments page. Subscribers just read everything first, plus Issue #0, which is never published here.",
+  },
+  {
+    q: "Can I unsubscribe any time?",
+    a: "Yes. There's a one-click unsubscribe link at the bottom of every email. No questions, no guilt trip.",
+  },
+  {
+    q: "What is a Messesment?",
+    a: "It's our bottle review: mess plus assessment. Every whisky we review gets a score out of 10, shown as ten Glencairn glasses, plus a one-line verdict such as \"Glencairn Worthy\" or \"Top Shelf Gatekeep\". The price is shown separately as one to five money bags.",
+  },
+  {
+    q: "What's a good first whiskey for a beginner?",
+    a: "From the bottles we've reviewed: Glenmorangie 10 (The Original) is the friendliest single malt to start with, Buffalo Trace is a sweet, easy bourbon at around €30, and Monkey Shoulder is a crowd-pleasing blended malt for about €25 that also works in cocktails. If you're curious about smoke, Lagavulin 16 is the classic first peated whisky.",
+  },
+  {
+    q: "Is it sponsored?",
+    a: "No. We buy our own bottles and score them however we like. If that ever changes, we'll say so in letters this big.",
+  },
+  {
+    q: "Where does the whisky news come from?",
+    a: "We read the whisky press every week, from specialist sites like The Whiskey Wash and Whisky Intelligence to the auction houses' own results, and pick the three stories that matter most. Every story links to its original source.",
   },
   {
     q: "Is it whiskey or whisky?",
@@ -124,15 +150,7 @@ const STRUCTURED_DATA = [
     inLanguage: "en",
     publisher: { "@id": ORGANIZATION_ID },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
+  faqJsonLd(FAQ),
 ];
 
 export default function HomePage() {
@@ -284,7 +302,7 @@ export default function HomePage() {
               {[
                 [
                   "The Distiller's Cut",
-                  "a 1926 Macallan just sold for £2.1 million. Here's the story behind the bottle",
+                  "a 100-year-old Macallan just sold for more than most houses. Guess the price before you open the email (you'll guess low)",
                 ],
                 [
                   "The Top Shelf",
@@ -296,7 +314,7 @@ export default function HomePage() {
                 ],
                 [
                   "What We've Been Drinking",
-                  "Michter's Small Batch Bourbon, scored 8/10",
+                  "Michter's Small Batch Bourbon. Did it earn a spot on our top shelf? The score is for subscribers only",
                 ],
                 [
                   "Quick Pours",
@@ -358,12 +376,12 @@ export default function HomePage() {
           </h2>
           <Founders className="mt-8" />
           <p className="mt-6 text-lg font-semibold">
-            Whiskey Mess is written by Sandro Bujan and Marko
-            &ldquo;Mes&rdquo; Mesiček. It exists because Sandro once stood at
-            a tasting, nodded at the phrase &ldquo;wet forest floor,&rdquo;
-            and understood absolutely nothing. A lot of bottles later, the two
-            of them make the newsletter they wish someone had sent them: plain
-            English, honest scores, zero tweed.
+            A few years ago, Sandro Bujan stood at a whisky tasting while Mes
+            (Marko) in an actual tweed jacket described the dram as &ldquo;wet
+            forest floor with a whisper of pipe tobacco.&rdquo; Sandro nodded.
+            He understood absolutely nothing. A lot of bottles later, the two
+            of them write Whiskey Mess, the newsletter they wish someone had
+            sent them: plain English, honest scores, zero tweed.
           </p>
           <p className="mt-5 font-bold">
             <Link
@@ -382,25 +400,7 @@ export default function HomePage() {
           <h2 className="display text-center text-3xl sm:text-4xl">
             Fair questions
           </h2>
-          <div className="mt-10 space-y-5">
-            {FAQ.map((item, i) => (
-              <details
-                key={item.q}
-                className={`ink-card ${i % 2 ? "wobble-sm-2 rotate-[0.5deg]" : "wobble-sm -rotate-[0.5deg]"} group p-5`}
-              >
-                <summary className="cursor-pointer list-none text-lg font-extrabold marker:hidden [&::-webkit-details-marker]:hidden">
-                  <span className="marker mr-2 text-amber-deep group-open:hidden">
-                    +
-                  </span>
-                  <span className="marker mr-2 hidden text-amber-deep group-open:inline">
-                    -
-                  </span>
-                  {item.q}
-                </summary>
-                <p className="mt-3 font-semibold">{item.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={FAQ} className="mt-10" />
         </div>
       </section>
 
