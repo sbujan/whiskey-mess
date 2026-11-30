@@ -79,7 +79,7 @@ const FAQ = [
   },
   {
     q: "Who writes Whiskey Mess?",
-    a: "Sandro Bujan and Marko \"Mes\" Mesicek, two friends who buy their own bottles and score them however they like.",
+    a: "Sandro Bujan and Marko \"Mes\" Mesiček, two friends who buy their own bottles and score them however they like.",
   },
   {
     q: "Is it sponsored?",
@@ -351,7 +351,7 @@ export default function HomePage() {
           <Founders className="mt-8" />
           <p className="mt-6 text-lg font-semibold">
             Whiskey Mess is written by Sandro Bujan and Marko
-            &ldquo;Mes&rdquo; Mesicek. It exists because Sandro once stood at
+            &ldquo;Mes&rdquo; Mesiček. It exists because Sandro once stood at
             a tasting, nodded at the phrase &ldquo;wet forest floor,&rdquo;
             and understood absolutely nothing. A lot of bottles later, the two
             of them make the newsletter they wish someone had sent them: plain

@@ -27,23 +27,19 @@ export const SOCIAL_LINKS: { label: string; href: string }[] = [
   { label: "YouTube", href: "#" },
 ];
 
+/** The two founders, in the order their portraits appear on the site. */
 export const FOUNDERS = [
-  { name: "Sandro Bujan", shortName: "Sandro" },
-  { name: "Marko Mesicek", shortName: "Mes" },
+  {
+    name: "Marko Mesiček",
+    displayName: "Marko “Mes” Mesiček",
+    portrait: "/img/founders/marko-mesicek.png",
+  },
+  {
+    name: "Sandro Bujan",
+    displayName: "Sandro Bujan",
+    portrait: "/img/founders/sandro-bujan.png",
+  },
 ] as const;
-
-/**
- * Cartoon portraits of the two founders. Which portrait shows which founder
- * has not been confirmed yet, so the files are named neutrally and the site
- * shows one shared caption. Once confirmed, set PORTRAIT_NAMES to the two
- * names in the same order as FOUNDER_PORTRAITS and each portrait gets its
- * own caption.
- */
-export const FOUNDER_PORTRAITS = [
-  "/img/founders/founder-a.png",
-  "/img/founders/founder-b.png",
-] as const;
-export const PORTRAIT_NAMES: readonly [string, string] | null = null;
 
 export const RESPONSIBLE_LINE =
   "Whiskey Mess is an editorial newsletter. Enjoy whiskey the way you'd enjoy anything good: slowly, and not too much.";

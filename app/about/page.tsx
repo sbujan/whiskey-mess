@@ -8,7 +8,7 @@ import { Squiggle } from "@/components/Squiggle";
 export const metadata: Metadata = {
   title: "About: who writes the Whiskey Mess newsletter",
   description:
-    "Whiskey Mess is a free weekly whiskey newsletter written by Sandro Bujan and Marko \"Mes\" Mesicek. The story behind it, what it promises, and what it will never be.",
+    "Whiskey Mess is a free weekly whiskey newsletter written by Sandro Bujan and Marko \"Mes\" Mesiček. The story behind it, what it promises, and what it will never be.",
   alternates: { canonical: "/about" },
 };
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
               who&rsquo;s two bottles ahead of you, not a sommelier grading
               your palate. The week&rsquo;s news, one distillery, one bottle,
               all in plain English. Along the way his partner in crime Marko
-              Mesicek, aka Mes, joined, and the two resident hedonists have
+              Mesiček, aka Mes, joined, and the two resident hedonists have
               been messily working through shelves ever since.
             </p>
             <p>

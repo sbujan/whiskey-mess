@@ -27,7 +27,7 @@ export function GET() {
     "",
     `> ${SITE_DEFINITION}`,
     "",
-    'Whiskey Mess is written by Sandro Bujan and Marko "Mes" Mesicek. It is free, it is not sponsored, and the authors buy the bottles they review. Spelling follows the bottle: whiskey for Irish and American, whisky for Scotch, Canadian and Japanese.',
+    'Whiskey Mess is written by Sandro Bujan and Marko "Mes" Mesiček. It is free, it is not sponsored, and the authors buy the bottles they review. Spelling follows the bottle: whiskey for Irish and American, whisky for Scotch, Canadian and Japanese.',
     "",
     "## What is in each issue",
     "",

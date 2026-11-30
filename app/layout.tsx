@@ -14,9 +14,10 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
+// latin-ext covers Croatian letters (č, ž, š) in names and "Živjeli".
 const alfaSlab = Alfa_Slab_One({
   weight: "400",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-alfa-slab",
   display: "swap",
 });
@@ -29,7 +30,7 @@ const permanentMarker = Permanent_Marker({
 });
 
 const nunitoSans = Nunito_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-nunito-sans",
   display: "swap",
 });
