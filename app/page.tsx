@@ -156,7 +156,7 @@ export default function HomePage() {
           <h1 className="display mt-6 text-4xl sm:text-6xl">
             <span className="marker mb-3 block text-lg text-amber-deep sm:text-xl">
               The free weekly whiskey newsletter
-            </span>
+            </span>{" "}
             A little bit risky, a whole lot of{" "}
             <Squiggle color="var(--color-mess)">whiskey</Squiggle>
           </h1>
