@@ -1,6 +1,9 @@
+import { RatingGlasses } from "./MessesmentIcons";
+
 /**
  * The Messesment Stamp — THE signature element (spec §4.4).
- * A rotated rubber-stamp badge: score + one-line verdict.
+ * A rotated rubber-stamp badge: the score as 10 Glencairn glasses plus a
+ * one-line verdict.
  */
 export function MessesmentStamp({
   score,
@@ -15,45 +18,40 @@ export function MessesmentStamp({
 }) {
   const sizes = {
     sm: {
-      pad: "px-3 py-1.5",
+      pad: "px-4 py-2",
       label: "text-[0.55rem]",
-      score: "text-2xl",
-      outOf: "text-xs",
+      glasses: "sm",
       verdict: "text-[0.7rem]",
     },
     md: {
-      pad: "px-5 py-3",
+      pad: "px-6 py-3",
       label: "text-[0.65rem]",
-      score: "text-4xl",
-      outOf: "text-sm",
+      glasses: "md",
       verdict: "text-sm",
     },
     lg: {
-      pad: "px-7 py-4",
+      pad: "px-8 py-4",
       label: "text-xs",
-      score: "text-6xl",
-      outOf: "text-lg",
+      glasses: "md",
       verdict: "text-lg",
     },
-  }[size];
+  } as const;
+  const s = sizes[size];
 
   return (
     <div
-      className={`inline-block -rotate-6 border-[3px] border-mess p-1 wobble-sm ${className}`}
+      className={`inline-block -rotate-3 border-[3px] border-mess p-1 wobble-sm ${className}`}
       style={{ color: "var(--color-mess)" }}
     >
       <div
-        className={`flex flex-col items-center border-2 border-dashed border-mess wobble-sm ${sizes.pad}`}
+        className={`flex flex-col items-center border-2 border-dashed border-mess wobble-sm ${s.pad}`}
       >
-        <span className={`marker tracking-[0.35em] ${sizes.label}`}>
+        <span className={`marker tracking-[0.35em] ${s.label}`}>
           MESSESMENT
         </span>
-        <span className={`marker leading-none ${sizes.score}`}>
-          {score}
-          <span className={`${sizes.outOf}`}>/10</span>
-        </span>
+        <RatingGlasses score={score} size={s.glasses} className="my-1.5" />
         <span
-          className={`marker mt-0.5 max-w-[16rem] text-center uppercase leading-tight ${sizes.verdict}`}
+          className={`marker max-w-[18rem] text-center uppercase leading-tight ${s.verdict}`}
         >
           {verdict}
         </span>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/MdxComponents";
 import { MessesmentStamp } from "@/components/MessesmentStamp";
-import { PriceBags, RatingGlasses } from "@/components/MessesmentIcons";
+import { PriceBags } from "@/components/MessesmentIcons";
 import { SplashDivider } from "@/components/SplashDivider";
 import { CtaBlock } from "@/components/CtaBlock";
 import { getAllMessesments, getMessesment } from "@/lib/content";
@@ -105,10 +105,6 @@ export default async function MessesmentDetailPage({
                 <MessesmentStamp score={meta.score} verdict={meta.verdict} />
               </div>
               <dl className="mx-auto mt-6 grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-3 text-left sm:mx-0">
-                <dt className="marker text-sm text-amber-deep">Messesment</dt>
-                <dd className="m-0">
-                  <RatingGlasses score={meta.score} size="md" />
-                </dd>
                 <dt className="marker text-sm text-amber-deep">Price</dt>
                 <dd className="m-0 flex items-center gap-2">
                   <PriceBags level={meta.priceLevel} size="md" />

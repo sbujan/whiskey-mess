@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MessesmentStamp } from "./MessesmentStamp";
-import { PriceBags, RatingGlasses } from "./MessesmentIcons";
+import { PriceBags } from "./MessesmentIcons";
 import type { MessesmentMeta } from "@/lib/content";
 
 const ROTATIONS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
@@ -32,10 +32,6 @@ export function MessesmentCard({
       />
       <h3 className="display mt-4 text-2xl">{messesment.title}</h3>
       <dl className="mt-3 grid grid-cols-[auto_auto] items-center gap-x-3 gap-y-2">
-        <dt className="marker text-right text-xs text-amber-deep">Score</dt>
-        <dd className="m-0">
-          <RatingGlasses score={messesment.score} />
-        </dd>
         <dt className="marker text-right text-xs text-amber-deep">Price</dt>
         <dd className="m-0">
           <PriceBags level={messesment.priceLevel} />
