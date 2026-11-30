@@ -223,23 +223,29 @@ export default function HomePage() {
           <p className="mx-auto mt-5 max-w-2xl text-center text-lg font-semibold">
             {SITE_DEFINITION}
           </p>
-          <ol className="mt-10 flex flex-wrap justify-center gap-6 pl-0">
+          <ol className="mx-auto mt-10 max-w-2xl space-y-6 pl-0">
             {NEWSLETTER_SECTIONS.map((section, i) => (
               <li
                 key={section.name}
-                className={`ink-card ${i % 2 ? "wobble-2 rotate-1" : "wobble -rotate-1"} relative w-full list-none p-6 sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]`}
+                className={`ink-card ${i % 2 ? "wobble-sm-2 rotate-[0.5deg]" : "wobble-sm -rotate-[0.5deg]"} flex list-none items-center gap-5 p-5 sm:gap-7 sm:p-6`}
               >
                 <span
                   aria-hidden="true"
-                  className="marker absolute right-5 top-4 text-2xl text-amber-deep"
+                  className="display w-12 shrink-0 text-center text-6xl text-mess sm:w-16 sm:text-7xl"
                 >
                   {i + 1}
                 </span>
-                <section.icon className="h-12 w-12" />
-                <h3 className="display mt-4 text-xl">{section.name}</h3>
-                <p className="mt-2 text-[0.95rem] font-semibold leading-snug">
-                  {section.line}
-                </p>
+                <div>
+                  <div className="flex items-center gap-3">
+                    <section.icon className="h-9 w-9 shrink-0" />
+                    <h3 className="display text-xl sm:text-2xl">
+                      {section.name}
+                    </h3>
+                  </div>
+                  <p className="mt-2 font-semibold leading-snug">
+                    {section.line}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>

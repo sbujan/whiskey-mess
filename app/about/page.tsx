@@ -40,8 +40,8 @@ export default function AboutPage() {
 
           <div className="mt-10 space-y-5 text-lg font-semibold">
             <p>
-              A few years ago, Sandro Bujan stood at a whisky tasting while a man in
-              an actual tweed jacket described the dram as &ldquo;wet forest
+              A few years ago, Sandro Bujan stood at a whisky tasting while Mes
+              (Marko) in an actual tweed jacket described the dram as &ldquo;wet forest
               floor with a whisper of pipe tobacco.&rdquo; Sandro nodded. Sandro
               tasted caramel and, honestly, whisky. Everyone else nodded too.
               It occurred to him that possibly all of us were bluffing.
