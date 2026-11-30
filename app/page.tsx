@@ -283,16 +283,24 @@ export default function HomePage() {
             <ul className="mt-5 space-y-3 pl-0">
               {[
                 [
+                  "The Distiller's Cut",
+                  "a 1926 Macallan just sold for £2.1 million. Here's the story behind the bottle",
+                ],
+                [
+                  "The Top Shelf",
+                  "Diageo pauses its Special Releases, Maker's Mark goes Japanese with Mizunara oak, and India teams up with Scotland",
+                ],
+                [
                   "Behind the Still",
                   "Glenfiddich, the giant of Speyside, and how a stag ended up on its logo",
                 ],
                 [
                   "What We've Been Drinking",
-                  "Aberfeldy 16, tasted, scored and stamped",
+                  "Michter's Small Batch Bourbon, scored 8/10",
                 ],
                 [
-                  "One for the Road",
-                  "the oldest distillery in the world, and your first word of bar Croatian",
+                  "Quick Pours",
+                  "a 50-year-old Glenmorangie, English whisky's new protected status, and cask-investment scams",
                 ],
               ].map(([name, line]) => (
                 <li key={name} className="list-none">

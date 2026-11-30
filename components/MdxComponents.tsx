@@ -36,6 +36,15 @@ export const mdxComponents: MDXComponents = {
   ),
   hr: () => <SplashDivider color="amber" className="my-10" />,
   strong: (props) => <strong className="font-extrabold" {...props} />,
-  // Available inside MDX content:
-  Stamp: MessesmentStamp,
+  // Available inside MDX content. next-mdx-remote v6 strips {expressions}
+  // from MDX, so props arrive as strings: <Stamp score="8" verdict="..." />.
+  Stamp: ({
+    score,
+    verdict,
+    size,
+  }: {
+    score: string | number;
+    verdict: string;
+    size?: "sm" | "md" | "lg";
+  }) => <MessesmentStamp score={Number(score)} verdict={verdict} size={size} />,
 };

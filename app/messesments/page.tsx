@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MessesmentCard } from "@/components/MessesmentCard";
 import { CtaBlock } from "@/components/CtaBlock";
-import { GlencairnScale } from "@/components/GlencairnScale";
+import { PriceBags, RatingGlasses } from "@/components/MessesmentIcons";
 import { Squiggle } from "@/components/Squiggle";
 import { getAllMessesments } from "@/lib/content";
 
@@ -25,12 +25,20 @@ export default function MessesmentsPage() {
           Every bottle we&rsquo;ve reviewed, scored out of 10. We buy them
           ourselves, so the scores are honest and occasionally brutal.
         </p>
-        <div className="mt-4 flex flex-col items-center gap-1.5">
-          <GlencairnScale filled={3} size="sm" />
-          <p className="marker text-amber-deep">
-            price range: the more full glasses, the harder your wallet cries
-          </p>
-        </div>
+        <dl className="mx-auto mt-6 grid w-fit grid-cols-1 items-center gap-x-4 gap-y-3 sm:grid-cols-[auto_auto]">
+          <dt className="m-0 flex justify-center sm:justify-end">
+            <RatingGlasses score={10} />
+          </dt>
+          <dd className="marker m-0 text-amber-deep sm:text-left">
+            the Messesment: full glasses out of 10
+          </dd>
+          <dt className="m-0 flex justify-center sm:justify-end">
+            <PriceBags level={5} />
+          </dt>
+          <dd className="marker m-0 text-amber-deep sm:text-left">
+            price: the more bags, the harder your wallet cries
+          </dd>
+        </dl>
       </section>
 
       <section className="px-6 py-10">

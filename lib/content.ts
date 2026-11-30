@@ -13,8 +13,8 @@ export type MessesmentMeta = {
   /** Messesment rating, 1-10 (decimals allowed). */
   score: number;
   verdict: string;
-  /** Price range: how many of 5 Glencairn glasses are full. */
-  priceGlasses: number;
+  /** Price range, 1 to 5 (shown as money bags). */
+  priceLevel: number;
   /** Rough street price in euros, shown next to the glasses. */
   priceEuro?: number;
   bottleImage: string;
