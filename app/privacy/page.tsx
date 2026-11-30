@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy policy",
   description:
     "What Whiskey Mess collects (your email, basically), why, and your rights under GDPR.",
+  alternates: { canonical: "/privacy" },
 };
 
 const SECTIONS: { heading: string; body: React.ReactNode }[] = [

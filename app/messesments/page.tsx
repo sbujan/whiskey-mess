@@ -6,9 +6,10 @@ import { Squiggle } from "@/components/Squiggle";
 import { getAllMessesments } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Messesments: honest bottle reviews for beginners",
+  title: "Whiskey reviews for beginners: the Messesments",
   description:
-    "Every bottle we've reviewed, stamped and scored out of 100. Unsponsored, unpretentious, and translated into plain English.",
+    "Honest whiskey reviews from the Whiskey Mess newsletter. Every bottle bought by us, scored out of 10, and translated into plain English.",
+  alternates: { canonical: "/messesments" },
 };
 
 export default function MessesmentsPage() {

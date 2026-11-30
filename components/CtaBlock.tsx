@@ -4,8 +4,8 @@ import { SplashBlob } from "./SplashDivider";
 const OFFER_STACK = [
   "Issue #0: The Whiskey Starter Kit, in your inbox instantly",
   "One 5-minute email every Thursday. That's the whole time commitment.",
-  "What to buy at every budget, stamped and scored (the Messesment)",
-  "Label-decoding and basics, minus the ego",
+  "The three whisky stories that matter, and why you should care",
+  "One distillery and one bottle reviewed every week, scored out of 10",
   "Subscribers read every issue a week before it hits the public archive",
 ];
 

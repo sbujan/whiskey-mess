@@ -1,4 +1,4 @@
-/** Drawn line icons for the four newsletter sections — bold ink strokes. */
+/** Drawn line icons for the newsletter sections — bold ink strokes. */
 
 const stroke = {
   stroke: "var(--color-ink)",
@@ -39,6 +39,32 @@ export function StillIcon({ className = "" }: { className?: string }) {
       <path d="M19 16 L 19 10 C 19 8, 21 7, 24 8 C 30 10, 34 16, 36 24 L 36 40" {...stroke} />
       <path d="M33 40 L 39 40" {...stroke} />
       <path d="M15 31 C 17 29, 21 33, 23 31" {...stroke} stroke="var(--color-amber)" />
+    </svg>
+  );
+}
+
+export function QuillIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 48 48" className={className}>
+      <path d="M10 40 C 13 27, 22 13, 39 7 C 37 22, 27 32, 14 36" {...stroke} />
+      <path d="M10 40 L 29 17" {...stroke} />
+      <path d="M20 42 C 26 40, 31 43, 38 41" {...stroke} stroke="var(--color-amber)" />
+      <circle cx="41" cy="14" r="2" fill="var(--color-amber)" stroke="none" />
+    </svg>
+  );
+}
+
+export function PourIcon({ className = "" }: { className?: string }) {
+  const drop = (y: number) =>
+    `M10 ${y} c -2 4, -3.5 5.5, -3.5 7.5 a 3.5 3.5 0 0 0 7 0 c 0 -2, -1.5 -3.5, -3.5 -7.5 z`;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 48 48" className={className}>
+      <path d={drop(5)} fill="var(--color-amber)" />
+      <path d="M20 12 L 41 12" {...stroke} />
+      <path d={drop(18)} fill="var(--color-amber)" />
+      <path d="M20 25 L 36 25" {...stroke} />
+      <path d={drop(31)} fill="var(--color-amber)" />
+      <path d="M20 38 L 31 38" {...stroke} />
     </svg>
   );
 }

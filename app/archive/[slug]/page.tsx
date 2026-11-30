@@ -23,6 +23,7 @@ export async function generateMetadata({
   return {
     title: issue.meta.title,
     description: issue.meta.description,
+    alternates: { canonical: `/archive/${slug}` },
   };
 }
 

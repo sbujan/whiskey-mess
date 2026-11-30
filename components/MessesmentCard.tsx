@@ -28,7 +28,7 @@ export function MessesmentCard({
         alt={`Illustrated bottle of ${messesment.title}`}
         width={140}
         height={187}
-        className="h-44 w-auto object-contain mix-blend-multiply"
+        className="h-52 w-auto object-contain"
       />
       <h3 className="display mt-4 text-2xl">{messesment.title}</h3>
       <GlencairnScale

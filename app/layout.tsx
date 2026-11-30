@@ -6,7 +6,7 @@ import Script from "next/script";
 import { UtmTracker } from "@/components/UtmTracker";
 import {
   SITE_NAME,
-  SITE_TAGLINE,
+  SITE_TITLE,
   SITE_DESCRIPTION,
   SITE_URL,
   SOCIAL_LINKS,
@@ -37,14 +37,15 @@ const nunitoSans = Nunito_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} · ${SITE_TAGLINE}`,
+    default: SITE_TITLE,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  // Canonicals are set per route (never here: a layout-level canonical would
+  // be inherited and point every page at the homepage).
   openGraph: {
-    title: `${SITE_NAME} · ${SITE_TAGLINE}`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
     siteName: SITE_NAME,
     images: [{ url: "/og.png", width: 1200, height: 630 }],
     type: "website",

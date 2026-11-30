@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBlock } from "@/components/CtaBlock";
+import { Founders } from "@/components/Founders";
 import { SplashDivider } from "@/components/SplashDivider";
 import { Squiggle } from "@/components/Squiggle";
 
 export const metadata: Metadata = {
-  title: "About: the story",
+  title: "About: who writes the Whiskey Mess newsletter",
   description:
-    "Why a beginner started a whiskey newsletter: the story behind Whiskey Mess, what it promises, and what it will never be.",
+    "Whiskey Mess is a free weekly whiskey newsletter written by Sandro Bujan and Marko \"Mes\" Mesicek. The story behind it, what it promises, and what it will never be.",
+  alternates: { canonical: "/about" },
 };
 
 const PROMISES = [
@@ -34,9 +36,11 @@ export default function AboutPage() {
             </h1>
           </header>
 
+          <Founders className="mt-10" />
+
           <div className="mt-10 space-y-5 text-lg font-semibold">
             <p>
-              A few years ago, Sandro stood at a whisky tasting while a man in
+              A few years ago, Sandro Bujan stood at a whisky tasting while a man in
               an actual tweed jacket described the dram as &ldquo;wet forest
               floor with a whisper of pipe tobacco.&rdquo; Sandro nodded. Sandro
               tasted caramel and, honestly, whisky. Everyone else nodded too.
@@ -50,11 +54,12 @@ export default function AboutPage() {
             </p>
             <p>
               So Whiskey Mess is the newsletter he wishes someone had sent him:
-              one 5-minute email a week that explains whiskey like a friend
+              one 5-minute email a week that covers whiskey like a friend
               who&rsquo;s two bottles ahead of you, not a sommelier grading
-              your palate. Along the way his partner in crime Marko, aka Mes,
-              joined, and the two resident hedonists have been messily working
-              through shelves ever since.
+              your palate. The week&rsquo;s news, one distillery, one bottle,
+              all in plain English. Along the way his partner in crime Marko
+              Mesicek, aka Mes, joined, and the two resident hedonists have
+              been messily working through shelves ever since.
             </p>
             <p>
               The name is the mission. Whiskey is allowed to be fun, spilled,

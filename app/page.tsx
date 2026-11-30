@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EmailCaptureForm } from "@/components/EmailCaptureForm";
@@ -5,55 +6,132 @@ import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { StickerQuote } from "@/components/StickerQuote";
 import { MessesmentCard } from "@/components/MessesmentCard";
 import { CtaBlock } from "@/components/CtaBlock";
+import { Founders } from "@/components/Founders";
+import { JsonLd } from "@/components/JsonLd";
 import { Squiggle } from "@/components/Squiggle";
 import { SplashDivider, Droplets } from "@/components/SplashDivider";
 import {
   GlassIcon,
+  PourIcon,
+  QuillIcon,
   ShelfIcon,
   StillIcon,
-  StampIcon,
 } from "@/components/SectionIcons";
 import { getAllMessesments } from "@/lib/content";
+import {
+  FOUNDERS,
+  SITE_DEFINITION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+};
+
+// The five sections of every issue, in the order they arrive in the email.
 const NEWSLETTER_SECTIONS = [
   {
-    icon: GlassIcon,
-    name: "First Pour",
-    line: "A short, human hello. What we're drinking, what went wrong this week.",
+    icon: QuillIcon,
+    name: "The Distiller's Cut",
+    line: "Our take on the single biggest thing in whisky this week. Short, opinionated, and it comes with a song of the week.",
   },
   {
     icon: ShelfIcon,
-    name: "Top Shelf",
-    line: "Whiskey news that's actually useful to a beginner. No press releases.",
+    name: "The Top Shelf",
+    line: "The three stories that actually matter: what happened, why you should care, and a link if you want the rest.",
   },
   {
     icon: StillIcon,
     name: "Behind the Still",
-    line: "One distillery, explained in plain English. (A still is the big copper kettle whiskey is made in.)",
+    line: "One distillery, reviewed in plain English. (A still is the big copper kettle whisky is made in.)",
   },
   {
-    icon: StampIcon,
-    name: "Messesment",
-    line: "Our bottle review, scored out of 10. Mess + assessment. We're very proud of it.",
+    icon: GlassIcon,
+    name: "What We've Been Drinking",
+    line: "One bottle we actually opened: where we drank it, nose, palate, finish, and the Messesment, our score out of 10.",
+  },
+  {
+    icon: PourIcon,
+    name: "Quick Pours",
+    line: "Everything else worth a click, sorted for skimming: new releases, industry moves, auction watch.",
   },
 ];
 
+// Visible on the page and mirrored word for word in the FAQPage JSON-LD.
 const FAQ = [
   {
-    q: "I know nothing about whiskey.",
-    a: "Perfect. That's exactly who this is for. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears.",
+    q: "What is Whiskey Mess?",
+    a: `${SITE_DEFINITION} It is written in plain English, for people who like whiskey more than they like whiskey jargon.`,
   },
   {
-    q: "Is this sponsored?",
+    q: "Do I need to know anything about whiskey?",
+    a: "No. Every issue assumes you're starting from zero, and every fancy word gets translated in the same sentence it appears. If you already know your way around a shelf, you still get the news and the reviews, minus the lecture.",
+  },
+  {
+    q: "What's in each issue?",
+    a: "Five short sections, always in the same order: The Distiller's Cut (our take on the week's biggest story, plus a song of the week), The Top Shelf (the three stories that matter), Behind the Still (a distillery review), What We've Been Drinking (a bottle review with our Messesment score out of 10), and Quick Pours (new releases, industry moves and auction watch).",
+  },
+  {
+    q: "Who writes Whiskey Mess?",
+    a: "Sandro Bujan and Marko \"Mes\" Mesicek, two friends who buy their own bottles and score them however they like.",
+  },
+  {
+    q: "Is it sponsored?",
     a: "No. We buy our own bottles and score them however we like. If that ever changes, we'll say so in letters this big.",
   },
   {
-    q: "What does it cost?",
-    a: "Nothing. It's a free email. The only thing you can lose is the belief that whiskey is complicated.",
+    q: "What does it cost, and when does it arrive?",
+    a: "Nothing, and every Thursday. Subscribe and Issue #0 lands in your inbox as soon as you confirm your email. An issue takes about five minutes to read.",
   },
   {
-    q: "How long is an issue?",
-    a: "About 5 minutes. Shorter than the queue at the bar, longer than our patience for snobs.",
+    q: "Is it whiskey or whisky?",
+    a: "Both. Ireland and the United States spell it whiskey; Scotland, Canada and Japan spell it whisky. We cover all of it, so you'll see both spellings here, each where it belongs.",
+  },
+];
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+const STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/img/brand/logo.png`,
+    description: SITE_DEFINITION,
+    founder: FOUNDERS.map((founder) => ({
+      "@type": "Person",
+      name: founder.name,
+    })),
+    sameAs: SOCIAL_LINKS.map((social) => social.href).filter((href) =>
+      href.startsWith("http")
+    ),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en",
+    publisher: { "@id": ORGANIZATION_ID },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
   },
 ];
 
@@ -62,6 +140,8 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={STRUCTURED_DATA} />
+
       {/* 1 — Hero: the squeeze. One goal, one form. */}
       <section className="px-6 pb-16 pt-12 sm:pt-16">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -74,12 +154,16 @@ export default function HomePage() {
             className="h-36 w-auto sm:h-44"
           />
           <h1 className="display mt-6 text-4xl sm:text-6xl">
+            <span className="marker mb-3 block text-lg text-amber-deep sm:text-xl">
+              The free weekly whiskey newsletter
+            </span>
             A little bit risky, a whole lot of{" "}
             <Squiggle color="var(--color-mess)">whiskey</Squiggle>
           </h1>
           <p className="mt-6 max-w-2xl text-lg font-semibold sm:text-xl">
-            One free 5-minute email every Thursday: what to buy, what to skip,
-            and what all the words on the label actually mean. Subscribe and get{" "}
+            One free 5-minute email every Thursday: the week&rsquo;s biggest
+            whisky stories, a distillery worth knowing, and a bottle we
+            actually drank, scored out of 10. Subscribe and get{" "}
             <strong className="font-extrabold">
               Issue #0, The Whiskey Starter Kit
             </strong>
@@ -127,7 +211,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 — What's inside: the four sections as cartoon panels. */}
+      {/* 3 — What's inside: the five sections, in the order they arrive. */}
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="flex items-end justify-center gap-3">
@@ -136,29 +220,38 @@ export default function HomePage() {
             </h2>
             <Droplets className="mb-2 h-6 w-auto" />
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mx-auto mt-5 max-w-2xl text-center text-lg font-semibold">
+            {SITE_DEFINITION}
+          </p>
+          <ol className="mt-10 flex flex-wrap justify-center gap-6 pl-0">
             {NEWSLETTER_SECTIONS.map((section, i) => (
-              <div
+              <li
                 key={section.name}
-                className={`ink-card ${i % 2 ? "wobble-2 rotate-1" : "wobble -rotate-1"} p-6`}
+                className={`ink-card ${i % 2 ? "wobble-2 rotate-1" : "wobble -rotate-1"} relative w-full list-none p-6 sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]`}
               >
+                <span
+                  aria-hidden="true"
+                  className="marker absolute right-5 top-4 text-2xl text-amber-deep"
+                >
+                  {i + 1}
+                </span>
                 <section.icon className="h-12 w-12" />
                 <h3 className="display mt-4 text-xl">{section.name}</h3>
                 <p className="mt-2 text-[0.95rem] font-semibold leading-snug">
                   {section.line}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       <SplashDivider color="amber" />
 
-      {/* 4 — Issue #0 showcase: sell the bribe. */}
+      {/* 4 — Issue #0 showcase: sell the bribe, itemised as it really is. */}
       <section className="px-6 py-16 sm:py-20">
         <div className="ink-card wobble mx-auto grid max-w-5xl gap-8 p-8 sm:p-12 md:grid-cols-[auto_1fr] md:gap-12">
-          <div className="relative mx-auto">
+          <div className="relative mx-auto self-center">
             <Image
               src="/img/brand/bottle-label.png"
               alt="Illustrated Whiskey Mess bottle with a hand-drawn label"
@@ -166,7 +259,7 @@ export default function HomePage() {
               height={330}
               className="h-72 w-auto md:h-80"
             />
-            <span className="marker absolute -bottom-4 -left-6 -rotate-6 text-sm text-mess">
+            <span className="marker absolute -bottom-7 -left-6 -rotate-6 text-sm text-mess">
               subscriber-only,
               <br />
               forever
@@ -183,13 +276,21 @@ export default function HomePage() {
             </p>
             <ul className="mt-5 space-y-3 pl-0">
               {[
-                ["First Pour", "why Whiskey Mess exists, from the humans behind it"],
-                ["Top Shelf", "the only 10 whiskey words you actually need"],
-                ["Behind the Still", "how whiskey is actually made, in 2 minutes"],
-                ["Messesment", "3 starter bottles under €40, stamped and scored"],
+                [
+                  "Behind the Still",
+                  "Glenfiddich, the giant of Speyside, and how a stag ended up on its logo",
+                ],
+                [
+                  "What We've Been Drinking",
+                  "Aberfeldy 16, tasted, scored and stamped",
+                ],
+                [
+                  "One for the Road",
+                  "the oldest distillery in the world, and your first word of bar Croatian",
+                ],
               ].map(([name, line]) => (
-                <li key={name} className="flex list-none items-baseline gap-2">
-                  <span className="marker whitespace-nowrap text-mess">{name}:</span>
+                <li key={name} className="list-none">
+                  <span className="marker text-mess">{name}:</span>{" "}
                   <span className="font-semibold">{line}</span>
                 </li>
               ))}
@@ -208,6 +309,10 @@ export default function HomePage() {
             <h2 className="display text-center text-3xl sm:text-4xl">
               Fresh <Squiggle>Messesments</Squiggle>
             </h2>
+            <p className="mx-auto mt-4 max-w-xl text-center font-semibold">
+              Our whiskey reviews: bottles we bought ourselves, scored out of
+              10.
+            </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {latestMessesments.map((messesment, i) => (
                 <MessesmentCard
@@ -231,17 +336,20 @@ export default function HomePage() {
 
       <SplashDivider color="mess" flip />
 
-      {/* 6 — Story snippet. */}
+      {/* 6 — Who's behind this. */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="display text-3xl">Who&rsquo;s behind this?</h2>
-          <p className="mt-5 text-lg font-semibold">
-            Whiskey Mess exists because Sandro once stood at a tasting, nodded
-            at the phrase &ldquo;wet forest floor,&rdquo; and understood
-            absolutely nothing. A lot of bottles later, he and Marko (Mes) are
-            making the newsletter they wish someone had sent them: plain
-            English, honest scores, zero tweed. We&rsquo;re maybe two bottles
-            ahead of you. That&rsquo;s the whole qualification.
+          <h2 className="display text-3xl sm:text-4xl">
+            Who&rsquo;s behind this?
+          </h2>
+          <Founders className="mt-8" />
+          <p className="mt-6 text-lg font-semibold">
+            Whiskey Mess is written by Sandro Bujan and Marko
+            &ldquo;Mes&rdquo; Mesicek. It exists because Sandro once stood at
+            a tasting, nodded at the phrase &ldquo;wet forest floor,&rdquo;
+            and understood absolutely nothing. A lot of bottles later, the two
+            of them make the newsletter they wish someone had sent them: plain
+            English, honest scores, zero tweed.
           </p>
           <p className="mt-5 font-bold">
             <Link
@@ -254,7 +362,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7 — FAQ: exactly the objections. */}
+      {/* 7 — FAQ: the objections, phrased the way people actually ask them. */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-2xl">
           <h2 className="display text-center text-3xl sm:text-4xl">
@@ -273,7 +381,7 @@ export default function HomePage() {
                   <span className="marker mr-2 hidden text-amber-deep group-open:inline">
                     -
                   </span>
-                  &ldquo;{item.q}&rdquo;
+                  {item.q}
                 </summary>
                 <p className="mt-3 font-semibold">{item.a}</p>
               </details>

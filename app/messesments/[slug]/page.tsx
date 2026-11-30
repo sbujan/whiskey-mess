@@ -29,6 +29,7 @@ export async function generateMetadata({
     description:
       messesment.meta.summary ??
       `${messesment.meta.title}, reviewed and scored ${messesment.meta.score}/10 by Whiskey Mess.`,
+    alternates: { canonical: `/messesments/${slug}` },
   };
 }
 
@@ -86,7 +87,7 @@ export default async function MessesmentDetailPage({
               width={180}
               height={240}
               priority
-              className="h-56 w-auto object-contain mix-blend-multiply"
+              className="h-64 w-auto object-contain"
             />
             <div>
               <p className="marker text-amber-deep">
@@ -168,7 +169,7 @@ export default async function MessesmentDetailPage({
 
       <CtaBlock
         heading="Liked this one? There's a new bottle every week."
-        subline="Subscribers get each Messesment on Thursday, a week early, plus Issue #0: three starter bottles under €40, instantly."
+        subline="Subscribers get each Messesment on Thursday, a week early, plus Issue #0 in their inbox instantly."
         showStack={false}
       />
     </>

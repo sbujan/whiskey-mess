@@ -5,9 +5,10 @@ import { Droplets } from "@/components/SplashDivider";
 import { getAllIssues } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Archive: past issues",
+  title: "Newsletter archive: past issues",
   description:
-    "Past issues of the Whiskey Mess newsletter, published a week after subscribers get them. Read before you commit.",
+    "Past issues of the Whiskey Mess whiskey newsletter, published a week after subscribers get them. Read before you commit.",
+  alternates: { canonical: "/archive" },
 };
 
 export default function ArchivePage() {
