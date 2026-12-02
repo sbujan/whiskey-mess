@@ -396,11 +396,11 @@ export default function HomePage() {
 
       {/* 7 — FAQ: the objections, phrased the way people actually ask them. */}
       <section className="px-6 py-16">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-4xl">
           <h2 className="display text-center text-3xl sm:text-4xl">
             Fair questions
           </h2>
-          <FaqList items={FAQ} className="mt-10" />
+          <FaqList items={FAQ} columns={2} className="mt-10" />
         </div>
       </section>
 
